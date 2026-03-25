@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Churn Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            width: 320px;
+            margin: auto;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            color: #38bdf8;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #22c55e;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Customer Churn Prediction</h2>
+
+        <input type="number" id="tenure" placeholder="Tenure"><br>
+        <input type="number" id="monthly" placeholder="Monthly Charges"><br>
+        <input type="number" id="total" placeholder="Total Charges"><br>
+
+        <button onclick="predict()">Predict</button>
+
+        <div id="result"></div>
+    </div>
+
+<script>
+function predict() {
+    let tenure = document.getElementById("tenure").value;
+    let monthly = document.getElementById("monthly").value;
+    let total = document.getElementById("total").value;
+
+    // Dummy logic (since ML model can't run in HTML)
+    if (monthly > 80 && tenure < 12) {
+        document.getElementById("result").innerHTML = "❌ Customer will Churn";
+    } else {
+        document.getElementById("result").innerHTML = "✅ Customer will Stay";
+    }
+}
+</script>
+
+</body>
+</html>
